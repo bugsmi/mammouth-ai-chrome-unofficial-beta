@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Mammouth AI — Assistant navigateur",
+  "version": "1.0.0",
+  "description": "Discutez avec Mammouth AI et interagissez avec vos pages web depuis Chrome.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.mammouth.ai/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Ouvrir Mammouth AI"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "options_page": "options/index.html",
+  "commands": {
+    "open-mammouth-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Ouvrir le panneau Mammouth AI"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://api.mammouth.ai; style-src 'self'; img-src 'self' data: https:"
+  }
+}
