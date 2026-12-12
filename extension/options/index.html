@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paramètres — Mammouth AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><img src="../icons/icon48.png" alt=""><div><h1>Paramètres Mammouth AI</h1><p>Une connexion directe à l’API officielle Mammouth.</p></div></header>
+    <form id="settings-form">
+      <section>
+        <h2>Connexion API</h2>
+        <label for="api-key">Clé API Mammouth</label>
+        <div class="key-row"><input id="api-key" type="password" autocomplete="off" placeholder="Collez votre clé API"><button type="button" id="toggle-key">Afficher</button></div>
+        <p class="hint">La clé est stockée dans chrome.storage.local sur cet appareil et envoyée uniquement à <code>api.mammouth.ai</code>.</p>
+        <div class="endpoint"><span>API</span><code>https://api.mammouth.ai/v1/chat/completions</code></div>
+      </section>
+      <section>
+        <h2>Modèle</h2>
+        <label for="model">Modèle Mammouth</label>
+        <div class="model-row"><select id="model" required><option value="mammouth-recommended">mammouth-recommended</option></select><button type="button" id="load-models">Actualiser les modèles</button></div>
+        <p class="hint">Les appels d’outils dépendent des capacités du modèle choisi.</p>
+      </section>
+      <section>
+        <h2>Comportement</h2>
+        <label for="mode">Mode par défaut</label>
+        <select id="mode"><option value="ask">Demander avant chaque action</option><option value="autonomous">Agir sans demander</option></select>
+        <label class="check"><input id="include-page" type="checkbox"> Joindre automatiquement le texte de la page courante à Mammouth (désactivé par défaut)</label>
+        <label class="check"><input id="include-history" type="checkbox"> Conserver les conversations localement dans Chrome (désactivé par défaut)</label>
+        <label class="check"><input id="retain-page-history" type="checkbox"> Conserver les extraits lus des pages dans l’historique (désactivé par défaut)</label>
+        <label for="max-page">Maximum de caractères par page</label>
+        <input id="max-page" type="number" min="2000" max="50000" step="1000">
+      </section>
+      <section>
+        <h2>Fichiers sur cet ordinateur</h2>
+        <p class="hint">Aucun accès général au disque. Choisissez des fichiers ou dossiers précis dans le sélecteur natif de Chrome. Même les noms de fichiers ne sont transmis à Mammouth qu’après approbation ponctuelle dans le panneau. Les contenus locaux lus ne sont pas conservés dans l’historique. Chaque écriture affiche un aperçu et demande toujours une confirmation.</p>
+        <div class="actions local-actions"><button type="button" id="grant-files">Autoriser des fichiers précis (lecture)</button><button type="button" id="grant-folder">Autoriser un dossier (lecture)</button><button type="button" id="grant-folder-write">Autoriser un dossier (lecture + écriture)</button></div>
+        <ul id="file-grants" class="file-grants"></ul>
+      </section>
+      <section class="privacy">
+        <h2>Confidentialité et sécurité</h2>
+        <p>La clé reste dans le stockage local de Chrome, n’est pas synchronisée et n’est pas chiffrée par l’extension. Ne partagez pas votre profil Chrome avec des personnes non autorisées.</p>
+        <p>L’extension demande l’accès aux pages web pour lire plusieurs onglets. Elle bloque la saisie des mots de passe et données de paiement. Les clics et saisies peuvent ne pas fonctionner sur les pages qui refusent les événements synthétiques.</p>
+        <p><a href="../../PRIVACY.md" target="_blank" rel="noopener noreferrer">Politique de confidentialité de cette bêta</a></p>
+      </section>
+      <div class="actions"><button class="primary" type="submit">Enregistrer</button><button type="button" id="test-connection">Tester la connexion</button><button class="danger" type="button" id="remove-key">Effacer la clé</button></div>
+      <output id="status" aria-live="polite"></output>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
