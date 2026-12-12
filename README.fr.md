@@ -1,6 +1,6 @@
 # Mammouth AI pour Chrome — bêta non officielle
 
-**Français** · [English](README.en.md)
+[English](README.md) · **Français**
 
 > **Projet communautaire indépendant, non officiel, expérimental et en version bêta, réalisé avec l’aide d’une IA.** Il n’est ni développé, ni approuvé, ni pris en charge par Mammouth AI. Il est fourni sans garantie. Mammouth AI est une marque de son propriétaire ; ce projet ne prétend pas représenter l’entreprise.
 
