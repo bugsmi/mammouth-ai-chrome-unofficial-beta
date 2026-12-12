@@ -1,8 +1,12 @@
 # Mammouth AI pour Chrome — bêta non officielle
 
+**Français** · [English](README.en.md)
+
 > **Projet communautaire indépendant, non officiel, expérimental et en version bêta, réalisé avec l’aide d’une IA.** Il n’est ni développé, ni approuvé, ni pris en charge par Mammouth AI. Il est fourni sans garantie. Mammouth AI est une marque de son propriétaire ; ce projet ne prétend pas représenter l’entreprise.
 
 Extension Chrome Manifest V3 : discuter avec Mammouth AI depuis un panneau latéral, lire une page ou plusieurs onglets, puis interagir avec les pages sur instruction.
+
+<p align="center"><img src="docs/screenshot.png" alt="Panneau latéral de l’extension Mammouth AI pour Chrome" width="351"></p>
 
 ## Fonctionnalités
 
@@ -34,7 +38,7 @@ Dans les options de l’extension, choisissez des fichiers précis ou un dossier
 3. Ouvrir les options, saisir la clé API Mammouth, choisir un modèle et cliquer **Tester la connexion**.
 4. Cliquer l’icône de l’extension pour ouvrir le panneau ; raccourci par défaut : `Alt+Shift+M`.
 
-Le script `~/Bureau/Installer_Mammouth_AI_Chrome.sh` ouvre la page Chrome nécessaire. Le chargement de l’extension non empaquetée requiert le clic manuel de l’utilisateur.
+Sous Linux, le script `scripts/installer-desktop.sh` ouvre la page Chrome nécessaire. Le chargement de l’extension non empaquetée requiert le clic manuel de l’utilisateur.
 
 ## Développement et tests
 
