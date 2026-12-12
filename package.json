@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Extension Chrome (MV3) connectant Mammouth AI au navigateur",
   "scripts": {
-    "test": "node --test tests/unit/",
+    "test": "node --test tests/unit/*.test.js",
     "e2e": "node tests/e2e/run.mjs",
     "smoke": "node tests/smoke/real-endpoint.mjs",
     "icons": "python3 scripts/make-icons.py",
