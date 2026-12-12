@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mammouth AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="../icons/icon32.png" alt=""><div><strong>Mammouth AI</strong><small id="connection-status">Prêt</small></div></div>
+    <div class="top-actions"><button id="new-chat" title="Nouvelle conversation" aria-label="Nouvelle conversation">＋</button><button id="open-options" title="Paramètres" aria-label="Paramètres">⚙</button></div>
+  </header>
+  <section id="setup-banner" class="setup-banner" hidden>Configurez votre clé API Mammouth pour commencer. <button id="setup-link">Paramètres</button></section>
+  <section class="contextbar"><span class="context-icon">◉</span><span id="tab-context">Chargement de l’onglet…</span><label class="toggle"><input type="checkbox" id="include-page"><span>Joindre la page</span></label><button id="pick-tabs" title="Ajouter des onglets">+ Onglets</button></section>
+  <div id="tab-picker" class="tab-picker" hidden></div>
+  <div id="selection-chip" class="selection-chip" hidden><label><input id="include-selection" type="checkbox"> Joindre cette sélection à Mammouth</label><button id="clear-selection" aria-label="Retirer la sélection">×</button><p id="selection-preview"></p></div>
+  <main id="conversation" aria-live="polite"></main>
+  <section id="welcome" class="welcome">
+    <div class="welcome-mark"><img src="../icons/icon128.png" alt=""></div>
+    <h1>Que puis-je faire pour vous ?</h1>
+    <p>Je peux lire cette page, comparer des onglets ou vous aider à agir dans votre navigateur.</p>
+    <div class="suggestions"><button data-prompt="Résume cette page en quelques points.">Résumer la page</button><button data-prompt="Trouve les éléments interactifs sur cette page.">Explorer la page</button></div>
+  </section>
+  <section id="approval-area" aria-live="assertive"></section>
+  <footer class="composer-wrap">
+    <div class="mode-row"><label for="mode-select">Actions</label><select id="mode-select"><option value="ask">Demander avant d’agir</option><option value="autonomous">Agir sans demander</option></select><span class="mode-note">Les mots de passe et données de paiement restent bloqués.</span></div>
+    <div class="composer"><textarea id="message-input" rows="1" placeholder="Écrivez à Mammouth…" aria-label="Votre message"></textarea><button id="send-button" aria-label="Envoyer">↑</button></div>
+    <div class="footnote">Les réponses peuvent contenir des erreurs. Vérifiez les actions proposées.</div>
+  </footer>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
