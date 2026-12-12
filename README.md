@@ -1,6 +1,6 @@
 # Mammouth AI for Chrome — unofficial beta
 
-[Français](README.md) · **English**
+**English** · [Français](README.fr.md)
 
 > **Independent, unofficial, experimental community project in beta, built with the help of an AI.** It is not developed, endorsed or supported by Mammouth AI. It is provided without any warranty. Mammouth AI is a trademark of its owner; this project does not claim to represent the company.
 
