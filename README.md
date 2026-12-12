@@ -67,4 +67,4 @@ The E2E test uses Chrome for Testing with local pages and fake endpoints. No use
 - Check actions before any sending, purchase, publication or deletion.
 - `keys/key.pem` is a private development key: never publish it or include it in an archive.
 
-See [PRIVACY.en.md](PRIVACY.en.md) for the full privacy policy.
+See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
