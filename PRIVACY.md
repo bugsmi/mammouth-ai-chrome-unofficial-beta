@@ -1,10 +1,10 @@
 # Privacy — Mammouth AI for Chrome (independent beta)
 
-[Français](PRIVACY.md) · **English**
+**English** · [Français](PRIVACY.fr.md)
 
 Last updated: December 12, 2026
 
-*This is a translation of [PRIVACY.md](PRIVACY.md). If the two versions differ, the French version prevails.*
+*This is a translation of [PRIVACY.fr.md](PRIVACY.fr.md). If the two versions differ, the French version prevails.*
 
 ## Status and project owner
 
