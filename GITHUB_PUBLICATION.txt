@@ -1,0 +1,64 @@
+PUBLICATION GITHUB — MAMMOUTH AI POUR CHROME
+Bêta non officielle, réalisée avec l’aide d’une IA
+
+ÉTAT ACTUEL
+- Le projet complet est dans ce dossier.
+- Nom de dépôt proposé : mammouth-ai-chrome-unofficial-beta.
+- Visibilité demandée : public.
+- Dépôt créé par l’utilisateur : `https://github.com/bugsmi/mammouth-ai-chrome-unofficial-beta` (public et vide).
+- GitHub CLI (`gh`) n’est pas installé/authentifié ici ; aucun commit ni push n’a été effectué.
+- Compte propriétaire confirmé : `bugsmi`.
+- L’utilisateur doit donner son accord final avant le premier push public.
+
+AVANT PUBLICATION : CONFIDENTIALITÉ ET SÉCURITÉ
+1. Vérifier que `keys/key.pem` n’est jamais ajouté. C’est une clé privée de développement ; `.gitignore` exclut déjà `keys/`.
+2. Ne jamais ajouter de clé API Mammouth, token, cookie, profil Chrome, export de conversation, fichier personnel ou chemin personnel.
+3. Ne pas publier `node_modules/` ni `dist/` dans Git. `.gitignore` les exclut ; le ZIP de release est construit séparément avec `npm run package`.
+4. Auditer les nouveaux fichiers :
+   `git status --short --ignored`
+   `git diff --check`
+   Vérifier qu’aucun fichier personnel, clé ou secret n’est présent dans `git status`.
+5. Garder la politique de confidentialité (`PRIVACY.md`) et le README dans le dépôt. Ils décrivent la clé locale, les permissions web, ce qui est envoyé à l’API Mammouth, l’accès fichiers local facultatif et les limites de la bêta.
+6. Avant de distribuer une extension dans un magasin ou à grande échelle, demander une revue juridique et de sécurité. L’audit réalisé ici n’est pas une certification GDPR, Chrome Web Store ou conditions Mammouth.
+
+MENTIONS À CONSERVER DANS README ET RELEASE
+« Projet communautaire indépendant, non officiel, expérimental et en version bêta, réalisé avec l’aide d’une IA. Il n’est ni développé, ni approuvé, ni pris en charge par Mammouth AI. Il est fourni sans garantie. »
+
+Le README contient déjà cette mention. La description GitHub et toute release devront la conserver ; ne pas laisser entendre que l’extension est officielle ou approuvée par Mammouth.
+
+TESTS À RELANCER AVANT CHAQUE RELEASE
+Depuis le dossier du projet :
+  npm ci
+  npm test
+  npm run check
+  npm run e2e
+  npm run smoke
+  npm run package
+
+Résultats observés durant la dernière vérification : 17 tests unitaires passés, E2E Chrome for Testing passé et smoke test public API passé. Le chat réel et les appels d’outils avec une vraie clé n’ont pas été testés dans ce processus.
+
+INITIALISER LE DÉPÔT LOCAL
+Le compte et le dépôt public sont confirmés ; avant tout push :
+  cd "<chemin-local-du-projet>/MammouthChromeExtension"
+  git init -b main
+  git status --short --ignored
+
+Vérifier encore qu’aucun fichier de `keys/`, aucun `node_modules/`, aucune archive et aucun secret ne sera ajouté. N’ajouter que les sources nécessaires après cette revue.
+
+CRÉER LE DÉPÔT DISTANT
+Le dépôt public est déjà créé à cette adresse :
+  git remote add origin "https://github.com/bugsmi/mammouth-ai-chrome-unofficial-beta.git"
+
+Après revue de `git status`, `git diff --cached --check` et du contenu exact qui sera envoyé :
+  git add .gitignore README.md PRIVACY.md GITHUB_PUBLICATION.txt package.json package-lock.json extension scripts tests
+  git diff --cached --check
+  git status --short
+
+L’utilisateur doit inspecter le staging et confirmer explicitement le push public avant d’exécuter :
+  git commit -m "Initial public beta"
+  git push -u origin main
+
+RELEASE ZIP (OPTIONNEL)
+L’archive créée par `npm run package` contient uniquement `extension/` et `README.md` ; elle n’inclut pas `keys/key.pem`, `node_modules/`, tests ni PRIVACY.md. Avant une release téléchargeable, modifier `scripts/package.sh` afin d’inclure aussi `PRIVACY.md`, revérifier la liste de l’archive (`unzip -l dist/mammouth-ai-chrome.zip`) puis joindre le ZIP à une release explicitement marquée « Beta — non officielle — générée avec l’aide d’une IA ».
+
+AUCUNE PUBLICATION N’A ÉTÉ EFFECTUÉE. Ne pas pousser sans nom de compte, authentification et confirmation explicite de l’utilisateur.
