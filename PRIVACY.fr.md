@@ -1,6 +1,6 @@
 # Confidentialité — Mammouth AI pour Chrome (bêta indépendante)
 
-**Français** · [English](PRIVACY.en.md)
+[English](PRIVACY.md) · **Français**
 
 Dernière mise à jour : 12 décembre 2026
 
